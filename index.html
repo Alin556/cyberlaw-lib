@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国网络安全法律法规库</title>
+<style>
+  :root {
+    --bg: #f8f9fb;
+    --surface: #ffffff;
+    --border: #e2e5eb;
+    --text: #1d2129;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --accent: #1a56db;
+    --accent-light: #e8f0fe;
+    --tag-bg: #f0f2f5;
+    --tag-text: #4b5563;
+    --law-bg: #eff6ff;
+    --law-text: #1e40af;
+    --admin-bg: #fef3c7;
+    --admin-text: #92400e;
+    --dept-bg: #f0fdf4;
+    --dept-text: #166534;
+    --std-bg: #faf5ff;
+    --std-text: #6b21a8;
+    --judicial-bg: #fef2f2;
+    --judicial-text: #991b1b;
+    --compare-accent: #7c3aed;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 24px 20px;
+    gap: 24px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  .sidebar-logo-icon {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  .filter-section h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .category-chip {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    transition: all 0.15s ease;
+    user-select: none;
+    font-weight: 400;
+  }
+  .category-chip:hover { border-color: var(--compare-accent); color: var(--compare-accent); }
+  .category-chip.active { background: var(--compare-accent); color: #fff; border-color: var(--compare-accent); }
+
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .topbar {
+    padding: 20px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .search-box {
+    flex: 1;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: all 0.15s ease;
+  }
+  .search-box input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+  }
+  .search-box input::placeholder { color: var(--text-muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .stats-bar span strong { color: var(--text); font-weight: 600; }
+
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 32px 100px;
+  }
+
+  .content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .content-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .content-header .count {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .law-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 14px;
+  }
+
+  .law-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+  .law-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .law-card.selected {
+    border-color: var(--compare-accent);
+    box-shadow: 0 0 0 2px rgba(124,58,237,0.2);
+    background: #faf5ff;
+  }
+
+  .law-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .law-card-title-area {
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .law-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .law-card-title:hover { color: var(--accent); }
+
+  .law-level-tag {
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .level-法律 { background: var(--law-bg); color: var(--law-text); }
+  .level-行政法规 { background: var(--admin-bg); color: var(--admin-text); }
+  .level-部门规章 { background: var(--dept-bg); color: var(--dept-text); }
+  .level-国家标准 { background: var(--std-bg); color: var(--std-text); }
+  .level-司法解释 { background: var(--judicial-bg); color: var(--judicial-text); }
+
+  .law-card-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    cursor: pointer;
+  }
+
+  .law-card-summary {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .law-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .law-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .law-card-tags .tag {
+    padding: 2px 8px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border-radius: 4px;
+    font-size: 11px;
+  }
+
+  .compare-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+  .compare-checkbox:hover { border-color: var(--compare-accent); color: var(--compare-accent); }
+  .compare-checkbox input { accent-color: var(--compare-accent); cursor: pointer; }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+  }
+  .empty-state-text {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .empty-state-hint {
+    font-size: 13px;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    animation: fadeIn 0.15s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 16px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: slideUp 0.2s ease;
+  }
+
+  .modal-wide {
+    max-width: 1100px;
+  }
+
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .modal-header {
+    padding: 24px 28px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    border-radius: 16px 16px 0 0;
+    z-index: 1;
+  }
+
+  .modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .modal-close {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    border: none;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .modal-close:hover { background: var(--border); color: var(--text); }
+
+  .modal-body { padding: 20px 28px 28px; }
+
+  .modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .modal-section {
+    margin-bottom: 20px;
+  }
+
+  .modal-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .modal-section p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .modal-tags .tag {
+    padding: 4px 12px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  mark {
+    background: #fef08a;
+    color: inherit;
+    padding: 1px 2px;
+    border-radius: 2px;
+  }
+
+  .reset-btn {
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    text-decoration: underline;
+  }
+  .reset-btn:hover { opacity: 0.8; }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+  .link-btn:hover { background: var(--accent); color: #fff; }
+
+  .compare-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface);
+    border: 1px solid var(--compare-accent);
+    border-radius: 14px;
+    padding: 14px 24px;
+    display: none;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    z-index: 50;
+    animation: slideUpBar 0.2s ease;
+  }
+  @keyframes slideUpBar { from { opacity: 0; transform: translateX(-50%) translateY(20px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+  .compare-bar-title {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .compare-bar-item {
+    font-size: 13px;
+    color: var(--compare-accent);
+    font-weight: 600;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .compare-bar-btn {
+    padding: 8px 20px;
+    background: var(--compare-accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .compare-bar-btn:hover { opacity: 0.9; }
+  .compare-bar-btn:disabled {
+    background: var(--border);
+    cursor: not-allowed;
+    color: var(--text-muted);
+  }
+
+  .compare-clear {
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 4px;
+    white-space: nowrap;
+  }
+  .compare-clear:hover { color: var(--text); }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .compare-col {
+    padding: 20px 24px;
+    border-right: 1px solid var(--border);
+  }
+  .compare-col:last-child { border-right: none; }
+
+  .compare-col-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-col-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .compare-row {
+    margin-bottom: 16px;
+  }
+  .compare-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .compare-value {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .compare-value ul {
+    padding-left: 18px;
+    margin-top: 4px;
+  }
+  .compare-value li { margin-bottom: 4px; }
+
+  .compare-header-section {
+    padding: 24px 28px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    border-radius: 16px 16px 0 0;
+    z-index: 1;
+  }
+
+  .compare-header-section h2 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    .sidebar {
+      width: 100%; min-width: 100%; max-height: 200px;
+      flex-shrink: 0; border-right: none; border-bottom: 1px solid var(--border);
+    }
+    .law-list { grid-template-columns: 1fr; }
+    .content { padding: 16px 16px 100px; }
+    .topbar { padding: 12px 16px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .compare-col { border-right: none; border-bottom: 1px solid var(--border); }
+    .modal-wide { max-width: 95vw; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">&#9881;</div>
+      网络安全法规库
+    </div>
+
+    <div class="filter-section">
+      <h3>法律层级</h3>
+      <div class="filter-chips" id="levelFilters">
+        <span class="chip active" data-level="all">全部</span>
+        <span class="chip" data-level="法律">法律</span>
+        <span class="chip" data-level="行政法规">行政法规</span>
+        <span class="chip" data-level="部门规章">部门规章</span>
+        <span class="chip" data-level="国家标准">国家标准</span>
+        <span class="chip" data-level="司法解释">司法解释</span>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h3>安全领域</h3>
+      <div class="filter-chips" id="categoryFilters">
+        <span class="category-chip active" data-cat="all">全部</span>
+        <span class="category-chip" data-cat="关键信息基础设施">关键信息基础设施</span>
+        <span class="category-chip" data-cat="云安全">云安全</span>
+        <span class="category-chip" data-cat="数据安全">数据安全</span>
+        <span class="category-chip" data-cat="算法安全">算法安全</span>
+        <span class="category-chip" data-cat="人工智能">人工智能</span>
+        <span class="category-chip" data-cat="漏洞安全">漏洞安全</span>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);">
+      <div style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+        收录中国网络安全相关法律法规、部门规章、国家标准及司法解释。勾选两部法规卡片即可对比。
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="search-box">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="searchInput" placeholder="搜索法规名称、内容、标签... 例如：数据出境、等保、个人信息">
+      </div>
+      <div class="stats-bar">
+        <span>共 <strong id="totalCount">0</strong> 部法规</span>
+        <span>筛选 <strong id="filteredCount">0</strong> 部</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="content-header">
+        <h2 id="resultTitle">全部法规</h2>
+        <button class="reset-btn" id="resetBtn">重置筛选</button>
+      </div>
+      <div class="law-list" id="lawList"></div>
+    </div>
+  </main>
+
+</div>
+
+<div class="modal-overlay" id="modal" style="display:none">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="modal-overlay" id="compareModal" style="display:none">
+  <div class="modal modal-wide" id="compareModalContent"></div>
+</div>
+
+<div class="compare-bar" id="compareBar">
+  <span class="compare-bar-title">法规对比</span>
+  <span class="compare-bar-item" id="compareItem1">选择第一部法规</span>
+  <span style="color:var(--text-muted);font-size:16px;">vs</span>
+  <span class="compare-bar-item" id="compareItem2">选择第二部法规</span>
+  <button class="compare-bar-btn" id="compareBtn" disabled>开始对比</button>
+  <button class="compare-clear" id="compareClear">清空</button>
+</div>
+
+<script>
+const laws = [
+  {
+    id: 1,
+    title: "中华人民共和国网络安全法",
+    level: "法律",
+    categories: ["关键信息基础设施", "漏洞安全", "数据安全"],
+    pubDate: "2016-11-07",
+    implDate: "2017-06-01",
+    agency: "全国人民代表大会常务委员会",
+    docNo: "主席令第53号",
+    status: "现行有效",
+    url: "https://www.gov.cn/xinwen/2016-11/07/content_5129723.htm",
+    summary: "中国网络安全领域的基础性法律，确立了网络空间主权原则、网络安全与信息化发展并重原则。规定了网络运营者的安全保护义务，建立了关键信息基础设施安全保护制度、网络安全等级保护制度、个人信息保护制度等核心框架。",
+    highlights: [
+      "确立网络空间主权原则，明确国家网信部门统筹协调网络安全工作",
+      "实行网络安全等级保护制度，网络运营者需按等级保护要求履行安全义务",
+      "建立关键信息基础设施安全保护制度，对CII运营者提出更高安全要求",
+      "网络产品和服务需符合国家强制性标准，关键设备需通过安全认证或检测",
+      "建立网络安全监测预警和信息通报制度，制定网络安全事件应急预案",
+      "网络运营者收集使用个人信息需合法、正当、必要，并征得同意",
+      "对危害网络安全行为可处以罚款、暂停业务、关闭网站等处罚",
+    ],
+    keywords: ["网络安全", "等级保护", "关键信息基础设施", "个人信息", "监测预警"]
+  },
+  {
+    id: 2,
+    title: "中华人民共和国数据安全法",
+    level: "法律",
+    categories: ["数据安全"],
+    pubDate: "2021-06-10",
+    implDate: "2021-09-01",
+    agency: "全国人民代表大会常务委员会",
+    docNo: "主席令第84号",
+    status: "现行有效",
+    url: "https://www.gov.cn/xinwen/2021-06/11/content_5616919.htm",
+    summary: "中国数据安全领域的基础性法律，建立了数据分类分级保护制度，明确了数据处理活动的安全义务和监管要求。涵盖数据安全制度、数据安全保护义务、数据安全与开放、法律责任等方面，与《网络安全法》《个人信息保护法》构成三位一体的数据治理体系。",
+    highlights: [
+      "建立数据分类分级保护制度，确定重要数据目录并实施重点保护",
+      "明确国家核心数据概念，实行更加严格的管理制度",
+      "建立数据安全风险评估、报告、信息共享、监测预警机制",
+      "重要数据处理者应明确数据安全负责人和管理机构",
+      "国家对与维护国家安全相关的数据实施出口管制",
+      "向境外提供重要数据需经过安全评估",
+      "数据处理活动不得危害国家安全、公共利益",
+    ],
+    keywords: ["数据安全", "数据分类分级", "重要数据", "数据出境", "数据治理", "国家安全"]
+  },
+  {
+    id: 3,
+    title: "中华人民共和国个人信息保护法",
+    level: "法律",
+    categories: ["数据安全"],
+    pubDate: "2021-08-20",
+    implDate: "2021-11-01",
+    agency: "全国人民代表大会常务委员会",
+    docNo: "主席令第91号",
+    status: "现行有效",
+    url: "https://www.gov.cn/xinwen/2021-08/20/content_5632486.htm",
+    summary: "中国个人信息保护领域的基本法律，确立了个人信息处理的基本原则和规则，规定了个人在信息处理中的权利，明确了个人信息处理者的义务。与GDPR类似但具有中国特色，对跨境数据传输、自动化决策、敏感个人信息等作出详细规定。",
+    highlights: [
+      "确立告知-同意原则，处理个人信息需取得个人同意",
+      "敏感个人信息需单独同意，包括生物识别、医疗健康、金融账户等",
+      "个人信息跨境提供需通过安全评估、标准合同或认证",
+      "自动化决策不得对个人实行不合理的差别待遇",
+      "大型互联网平台需建立外部独立监督机构",
+      "个人享有知情权、决定权、查阅权、更正权、删除权、可携带权",
+      "罚款上限为五千万元或上一年度营业额百分之五",
+    ],
+    keywords: ["个人信息", "数据隐私", "跨境传输", "敏感信息", "自动化决策"]
+  },
+  {
+    id: 4,
+    title: "中华人民共和国密码法",
+    level: "法律",
+    categories: ["关键信息基础设施"],
+    pubDate: "2019-10-26",
+    implDate: "2020-01-01",
+    agency: "全国人民代表大会常务委员会",
+    docNo: "主席令第35号",
+    status: "现行有效",
+    url: "https://www.gov.cn/xinwen/2019-10/27/content_5445527.htm",
+    summary: "规范密码应用和管理的专门法律，将密码分为核心密码、普通密码和商用密码三类管理。要求关键信息基础设施运营者使用商用密码保护网络安全，并对其密码应用进行安全性评估。",
+    highlights: [
+      "密码分为核心密码、普通密码和商用密码，分类管理",
+      "商用密码用于保护不属于国家秘密的信息",
+      "关键信息基础设施必须使用商用密码进行保护",
+      "商用密码从业单位需依法开展密码应用安全性评估",
+      "国家推动参与商用密码国际标准化活动",
+    ],
+    keywords: ["密码", "商用密码", "密码评估", "加密", "CII"]
+  },
+  {
+    id: 5,
+    title: "关键信息基础设施安全保护条例",
+    level: "行政法规",
+    categories: ["关键信息基础设施"],
+    pubDate: "2021-07-30",
+    implDate: "2021-09-01",
+    agency: "国务院",
+    docNo: "国务院令第745号",
+    status: "现行有效",
+    url: "https://www.gov.cn/zhengce/content/2021-08/17/content_5631671.htm",
+    summary: "作为《网络安全法》的配套行政法规，明确了关键信息基础设施（CII）的认定标准、运营者的安全保护义务、监督管理及法律责任。覆盖能源、交通、水利、金融、公共服务、电子政务等重要行业和领域。",
+    highlights: [
+      "明确CII认定需考虑网络设施对本行业关键核心业务的重要程度",
+      "CII运营者需设置专门安全管理机构，对安全负责人进行安全背景审查",
+      "每年至少进行一次网络安全检测和风险评估",
+      "对关键岗位人员定期进行安全教育培训和技能考核",
+      "CII运营者应优先采购安全可信的网络产品和服务",
+      "CII发生重大网络安全事件应按规定报告",
+    ],
+    keywords: ["关键信息基础设施", "CII", "安全保护", "风险评估", "认定"]
+  },
+  {
+    id: 6,
+    title: "网络安全审查办法",
+    level: "部门规章",
+    categories: ["关键信息基础设施", "数据安全"],
+    pubDate: "2021-12-28",
+    implDate: "2022-02-15",
+    agency: "国家互联网信息办公室等十三部门",
+    docNo: "国家互联网信息办公室令第8号",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2021-12/28/c_1641591304329647.htm",
+    summary: "确保关键信息基础设施供应链安全，保障网络安全和数据安全。CII运营者采购网络产品和服务，以及网络平台运营者开展数据处理活动影响或可能影响国家安全的，应当进行网络安全审查。",
+    highlights: [
+      "CII运营者采购网络产品和服务需申报网络安全审查",
+      "掌握超百万用户个人信息的平台赴国外上市须申报审查",
+      "审查重点评估产品和服务的安全性和可控性",
+      "审查期间不得继续采购或开展上市活动",
+      "特别审查程序一般应在90个工作日内完成",
+    ],
+    keywords: ["网络安全审查", "供应链安全", "CII", "上市审查", "数据安全"]
+  },
+  {
+    id: 7,
+    title: "网络数据安全管理条例",
+    level: "行政法规",
+    categories: ["数据安全", "人工智能"],
+    pubDate: "2024-09-24",
+    implDate: "2025-01-01",
+    agency: "国务院",
+    docNo: "国务院令第790号",
+    status: "现行有效",
+    url: "https://www.gov.cn/zhengce/content/202409/content_6977593.htm",
+    summary: "作为《数据安全法》《个人信息保护法》的配套行政法规，细化网络数据处理活动的安全要求。涵盖一般规定、个人信息保护、重要数据安全、网络数据跨境安全管理、网络平台服务提供者义务等，对AI训练数据也提出合规要求。",
+    highlights: [
+      "网络数据处理者需建立数据安全管理制度和技术防护措施",
+      "处理超千万个人信息的处理者应每年进行合规审计",
+      "重要数据目录由各地区各部门制定并报国家数据管理部门",
+      "向境外提供个人信息需通过安全评估或签订标准合同",
+      "大型网络平台需发布个人信息保护社会责任报告",
+      "提供生成式AI服务需使用合法来源的训练数据",
+    ],
+    keywords: ["网络数据", "重要数据", "数据跨境", "合规审计", "AI训练数据"]
+  },
+  {
+    id: 8,
+    title: "数据出境安全评估办法",
+    level: "部门规章",
+    categories: ["数据安全"],
+    pubDate: "2022-07-07",
+    implDate: "2022-09-01",
+    agency: "国家互联网信息办公室",
+    docNo: "国家互联网信息办公室令第11号",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2022-07/07/c_1658811536396503.htm",
+    summary: "规范数据出境活动，规定了数据处理者向境外提供重要数据和个人信息的安全评估程序、申报条件、评估事项等。是数据出境管理的核心配套文件。",
+    highlights: [
+      "向境外提供重要数据需申报数据出境安全评估",
+      "关键信息基础设施运营者收集的个人信息出境需评估",
+      "处理超百万人个人信息的数据处理者出境需评估",
+      "自上年1月1日起累计出境10万人或1万人敏感个人信息需评估",
+      "评估重点包括出境目的的必要性、数据安全保护措施等",
+      "安全评估结果有效期2年",
+    ],
+    keywords: ["数据出境", "安全评估", "重要数据", "个人信息", "跨境传输"]
+  },
+  {
+    id: 9,
+    title: "云计算服务安全评估办法",
+    level: "部门规章",
+    categories: ["云安全", "关键信息基础设施"],
+    pubDate: "2019-07-02",
+    implDate: "2019-07-02",
+    agency: "国家互联网信息办公室等四部门",
+    docNo: "",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2019-07/02/c_1124693675.htm",
+    summary: "为规范党政机关、关键信息基础设施运营者采购和使用云计算服务，建立云计算服务安全评估制度。对云服务商的数据安全、访问控制、安全审计等方面提出具体要求。",
+    highlights: [
+      "党政机关及CII运营者采购云服务需通过安全评估",
+      "评估内容包括云平台安全性、数据保护能力、供应链安全等",
+      "云服务商需在中国境内设有服务节点",
+      "评估结果有效期3年，到期需重新评估",
+      "对已通过评估的云服务商实施持续监督",
+    ],
+    keywords: ["云计算", "云安全", "安全评估", "CII", "党政机关"]
+  },
+  {
+    id: 10,
+    title: "互联网信息服务算法推荐管理规定",
+    level: "部门规章",
+    categories: ["算法安全"],
+    pubDate: "2021-12-31",
+    implDate: "2022-03-01",
+    agency: "国家互联网信息办公室等四部门",
+    docNo: "国家互联网信息办公室令第9号",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+    summary: "全球首部系统性规范算法推荐服务的法规。要求算法推荐服务提供者坚持主流价值导向，不得利用算法实施不正当竞争、价格歧视等行为，保障用户算法知情权和选择权，建立算法备案制度。",
+    highlights: [
+      "不得利用算法推送违法和不良信息",
+      "提供便捷的关闭算法推荐服务的选项",
+      "不得利用算法实施大数据杀熟等差别待遇",
+      "保护未成年人、老年人、劳动者、消费者等群体权益",
+      "具有舆论属性和社会动员能力的算法需备案",
+      "鼓励优化算法减少信息茧房效应",
+    ],
+    keywords: ["算法推荐", "算法备案", "信息茧房", "大数据杀熟", "算法治理"]
+  },
+  {
+    id: 11,
+    title: "生成式人工智能服务管理暂行办法",
+    level: "部门规章",
+    categories: ["人工智能", "算法安全"],
+    pubDate: "2023-07-10",
+    implDate: "2023-08-15",
+    agency: "国家互联网信息办公室等七部门",
+    docNo: "国家互联网信息办公室令第15号",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+    summary: "中国首个专门针对生成式AI服务的法规，采用包容审慎监管原则。要求生成式AI服务坚持社会主义核心价值观，训练数据来源合法，对生成内容进行标识，建立用户投诉举报机制。",
+    highlights: [
+      "坚持社会主义核心价值观，防止生成歧视性内容",
+      "训练数据需具有合法来源，不得侵害他人知识产权",
+      "需对AI生成的图片、视频等内容进行标识",
+      "提供服务前需进行安全评估和算法备案",
+      "建立用户投诉举报机制，及时处理违法内容",
+      "鼓励生成式AI技术创新和行业应用",
+    ],
+    keywords: ["生成式AI", "大模型", "训练数据", "内容标识", "安全评估", "算法备案"]
+  },
+  {
+    id: 12,
+    title: "互联网信息服务深度合成管理规定",
+    level: "部门规章",
+    categories: ["人工智能"],
+    pubDate: "2022-11-25",
+    implDate: "2023-01-10",
+    agency: "国家互联网信息办公室等三部门",
+    docNo: "",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2022-12/11/c_1672228839357816.htm",
+    summary: "规范利用深度学习、虚拟现实等生成合成类技术的互联网信息服务。要求深度合成服务提供者对生成内容进行标识，建立辟谣机制，对可能导致混淆或误认的深度合成内容进行显著标识。",
+    highlights: [
+      "深度合成服务提供者需对生成内容进行标识",
+      "可能导致公众混淆的深度合成内容需显著标识",
+      "提供人脸、人声等生物识别信息编辑功能需单独同意",
+      "建立辟谣机制，及时澄清不实深度合成信息",
+      "深度合成服务提供者和技术支持者均需承担安全责任",
+    ],
+    keywords: ["深度合成", "deepfake", "AIGC", "内容标识", "辟谣"]
+  },
+  {
+    id: 13,
+    title: "网络产品安全漏洞管理规定",
+    level: "部门规章",
+    categories: ["漏洞安全"],
+    pubDate: "2021-07-12",
+    implDate: "2021-09-01",
+    agency: "工业和信息化部等三部门",
+    docNo: "",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2021-07/13/c_1627291799302876.htm",
+    summary: "规范网络产品安全漏洞的发现、报告、修补和发布等行为。要求网络产品提供者及时修补漏洞，漏洞收集平台需依法备案，严禁利用未公开漏洞从事危害网络安全的活动。",
+    highlights: [
+      "网络产品提供者应在发现漏洞后及时修补并告知用户",
+      "漏洞收集平台需向工信部备案，建立漏洞信息库",
+      "发布漏洞信息需遵循必要、真实、客观原则",
+      "禁止发布网络产品漏洞的利用方法和工具",
+      "禁止利用未公开漏洞从事危害网络安全的活动",
+      "开展漏洞检测和披露活动不得影响网络正常运行",
+    ],
+    keywords: ["漏洞管理", "漏洞披露", "漏洞修补", "CVE", "CNVD"]
+  },
+  {
+    id: 14,
+    title: "网络安全等级保护基本要求 (GB/T 22239-2019)",
+    level: "国家标准",
+    categories: ["关键信息基础设施", "云安全", "数据安全"],
+    pubDate: "2019-05-10",
+    implDate: "2019-12-01",
+    agency: "国家市场监督管理总局、国家标准化管理委员会",
+    docNo: "GB/T 22239-2019",
+    status: "现行有效",
+    url: "https://openstd.samr.gov.cn/bzgk/gb/std?gbno=GB/T%2022239",
+    summary: "等保2.0核心标准，替代GB/T 22239-2008。规定了网络安全等级保护的第一级到第四级基本安全要求，覆盖安全物理环境、安全通信网络、安全区域边界、安全计算环境、安全管理中心五个层面，新增云计算、移动互联、物联网、工控系统等扩展要求。",
+    highlights: [
+      "将等级保护对象分为五级（第一级至第五级），标准覆盖一至四级",
+      "安全要求分为安全通用要求和安全扩展要求",
+      "新增云计算安全、移动互联安全、物联网安全、工业控制系统安全",
+      "覆盖物理环境、通信网络、区域边界、计算环境、管理中心五大层面",
+      "引入可信计算理念，强化主动防御能力",
+    ],
+    keywords: ["等保2.0", "等级保护", "GB/T 22239", "安全要求", "云计算安全"]
+  },
+  {
+    id: 15,
+    title: "个人信息安全规范 (GB/T 35273-2020)",
+    level: "国家标准",
+    categories: ["数据安全"],
+    pubDate: "2020-03-06",
+    implDate: "2020-10-01",
+    agency: "国家市场监督管理总局、国家标准化管理委员会",
+    docNo: "GB/T 35273-2020",
+    status: "现行有效",
+    url: "https://openstd.samr.gov.cn/bzgk/gb/std?gbno=GB/T%2035273",
+    summary: "个人信息保护领域最核心的国家标准，为个人信息处理活动提供操作层面的规范指引。规定了个人信息收集、存储、使用、共享、转让、公开披露等各环节的安全要求，是《个人信息保护法》落地实施的重要支撑。",
+    highlights: [
+      "明确个人信息控制者应遵循的七项基本原则",
+      "规定个人信息的收集、存储、使用、委托处理、共享、转让、公开披露等环节要求",
+      "对个人敏感信息提出更高保护要求，需取得明示同意",
+      "个人信息安全事件处置和应急响应要求",
+      "作为个人信息保护影响评估的重要参照依据",
+    ],
+    keywords: ["个人信息", "数据安全", "GB/T 35273", "隐私保护", "合规"]
+  },
+  {
+    id: 16,
+    title: "信息安全技术 信息系统密码应用基本要求 (GB/T 39786-2021)",
+    level: "国家标准",
+    categories: ["关键信息基础设施"],
+    pubDate: "2021-03-09",
+    implDate: "2021-10-01",
+    agency: "国家市场监督管理总局、国家标准化管理委员会",
+    docNo: "GB/T 39786-2021",
+    status: "现行有效",
+    url: "https://openstd.samr.gov.cn/bzgk/gb/std?gbno=GB/T%2039786",
+    summary: "规定了信息系统密码应用的通用要求和各等级密码应用的具体要求，适用于指导信息系统的密码应用规划、建设、运行及测评。是密码应用安全性评估的重要技术依据。",
+    highlights: [
+      "按等保级别规定对应的密码应用技术要求和管理要求",
+      "覆盖物理和环境安全、网络和通信安全、设备和计算安全、应用和数据安全",
+      "对密码算法、密码协议、密码产品提出合规性要求",
+      "要求关键信息基础设施采用密码技术实现安全保护",
+      "为密评（商用密码应用安全性评估）提供技术依据",
+    ],
+    keywords: ["密码", "密评", "GB/T 39786", "密码应用", "国密"]
+  },
+  {
+    id: 17,
+    title: "信息安全技术 人工智能安全框架 (GB/T 42574-2023)",
+    level: "国家标准",
+    categories: ["人工智能"],
+    pubDate: "2023-03-17",
+    implDate: "2023-10-01",
+    agency: "国家市场监督管理总局、国家标准化管理委员会",
+    docNo: "GB/T 42574-2023",
+    status: "现行有效",
+    url: "https://openstd.samr.gov.cn/bzgk/gb/std?gbno=GB/T%2042574",
+    summary: "规定了人工智能安全框架，明确了AI系统生命周期各阶段的安全风险和控制措施。覆盖数据安全、模型安全、应用安全、运行安全等方面，为AI研发和应用提供安全指引。",
+    highlights: [
+      "建立AI生命周期安全管理框架，涵盖设计、研发、部署、运行、维护等阶段",
+      "识别AI系统面临的对抗攻击、数据投毒、模型窃取等安全风险",
+      "提出模型鲁棒性、可解释性、公平性等可信AI要求",
+      "训练数据安全管理要求，防止数据污染和偏见",
+      "AI应用安全评估和持续监控指引",
+    ],
+    keywords: ["AI安全", "模型安全", "可信AI", "对抗攻击", "数据投毒"]
+  },
+  {
+    id: 18,
+    title: "关于办理侵犯公民个人信息刑事案件适用法律若干问题的解释",
+    level: "司法解释",
+    categories: ["数据安全"],
+    pubDate: "2017-05-08",
+    implDate: "2017-06-01",
+    agency: "最高人民法院、最高人民检察院",
+    docNo: "法释[2017]10号",
+    status: "现行有效",
+    url: "https://www.spp.gov.cn/spp/fl/201705/t20170509_190271.shtml",
+    summary: "明确侵犯公民个人信息罪的定罪量刑标准。规定了'公民个人信息'的认定范围、'情节严重'和'情节特别严重'的具体情形，以及为合法经营活动而非法获取个人信息等特殊情况的处理。",
+    highlights: [
+      "明确公民个人信息的认定范围，包括可识别特定自然人身份或反映其活动情况的信息",
+      "非法获取、出售或提供行踪轨迹信息50条以上即构成'情节严重'",
+      "违法所得五千元以上即构成'情节严重'",
+      "造成被害人死亡、重伤等严重后果的属'情节特别严重'",
+      "为合法经营非法购买个人信息获利5万元以上的需追究刑事责任",
+      "网站运营者拒不履行信息网络安全管理义务的入罪标准",
+    ],
+    keywords: ["个人信息", "刑事", "司法解释", "定罪标准", "公民信息"]
+  },
+  {
+    id: 19,
+    title: "汽车数据安全管理若干规定（试行）",
+    level: "部门规章",
+    categories: ["数据安全"],
+    pubDate: "2021-08-16",
+    implDate: "2021-10-01",
+    agency: "国家互联网信息办公室等五部门",
+    docNo: "",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2021-08/20/c_1631049984894156.htm",
+    summary: "专门规范汽车数据处理活动的部门规章。针对智能网联汽车采集大量车内外数据的特点，对汽车数据处理提出倡导性要求，包括车内处理、默认不收集、精度范围适用、脱敏处理等原则。",
+    highlights: [
+      "倡导车内处理原则，非必要不向车外提供数据",
+      "默认不收集原则，每次收集敏感个人信息需驾驶人同意",
+      "精度范围适用原则，根据服务所需确定数据精度",
+      "脱敏处理原则，尽可能匿名化处理",
+      "重要数据需在境内存储，确需出境需通过安全评估",
+      "年度报送汽车数据安全管理情况报告",
+    ],
+    keywords: ["汽车数据", "智能网联汽车", "数据安全", "车内处理", "重要数据"]
+  },
+  {
+    id: 20,
+    title: "网络安全等级保护条例（征求意见稿）",
+    level: "行政法规",
+    categories: ["关键信息基础设施", "漏洞安全"],
+    pubDate: "2018-06-27（征求意见稿）",
+    implDate: "待定",
+    agency: "公安部",
+    docNo: "",
+    status: "征求意见中",
+    url: "https://www.gov.cn/jrzg/2012-12/28/content_2301231.htm",
+    summary: "将《网络安全法》确立的等级保护制度进一步具体化、法规化。规定了网络安全等级划分、定级备案、安全建设整改、等级测评、监督检查等完整工作流程，是等级保护工作最全面的法律依据（征求意见中）。",
+    highlights: [
+      "将网络分为五个安全保护等级，明确各等级的监管要求",
+      "规定定级、备案、建设整改、等级测评、监督检查等全流程",
+      "三级以上网络每年至少一次等级测评",
+      "对关键信息基础设施在等保基础上提出更高要求",
+      "明确违反等级保护义务的法律责任和处罚标准",
+    ],
+    keywords: ["等级保护", "等保条例", "定级备案", "等级测评", "监督检查"]
+  },
+  {
+    id: 21,
+    title: "全国人民代表大会常务委员会关于加强网络信息保护的决定",
+    level: "法律",
+    categories: ["数据安全"],
+    pubDate: "2012-12-28",
+    implDate: "2012-12-28",
+    agency: "全国人民代表大会常务委员会",
+    docNo: "",
+    status: "现行有效",
+    url: "https://www.gov.cn/jrzg/2012-12/28/content_2301231.htm",
+    summary: "中国首部专门针对网络信息保护的规范性文件。确立了国家保护能够识别公民个人身份和涉及公民个人隐私的电子信息的原则，规定了网络服务提供者收集、使用公民个人电子信息的基本规则，建立了网络身份管理制度。",
+    highlights: [
+      "国家保护能够识别公民个人身份和涉及公民个人隐私的电子信息",
+      "网络服务提供者收集、使用公民个人电子信息应遵循合法、正当、必要原则",
+      "收集公民个人信息需经被收集者同意，公开收集使用规则、目的、方式和范围",
+      "网络服务提供者应采取技术措施防止信息泄露、毁损、丢失",
+      "公民发现泄露个人身份或侵害隐私的电子信息有权要求删除",
+      "实行网络身份管理制度，网络服务提供者可要求用户提供真实身份信息",
+    ],
+    keywords: ["网络信息保护", "个人信息", "电子隐私", "网络身份管理", "数据安全"]
+  },
+  {
+    id: 22,
+    title: "中华人民共和国电子商务法",
+    level: "法律",
+    categories: ["数据安全"],
+    pubDate: "2018-08-31",
+    implDate: "2019-01-01",
+    agency: "全国人民代表大会常务委员会",
+    docNo: "主席令第7号",
+    status: "现行有效",
+    url: "https://www.gov.cn/xinwen/2018-08/31/content_5318220.htm",
+    summary: "规范电子商务行为、维护市场秩序的基本法律。对电子商务平台经营者的数据安全义务、个人信息保护责任、平台责任等作出全面规定，并确立电子合同、电子支付法律效力。",
+    highlights: [
+      "电子商务经营者收集使用个人信息应遵守个人信息保护相关法律规定",
+      "电子商务平台应记录保存商品服务信息和交易信息不少于三年",
+      "平台经营者应建立网络安全与交易安全管理制度，采取技术措施保障安全",
+      "电子支付服务提供者应向用户提供安全可靠的支付服务",
+      "平台知道经营者侵犯消费者权益未采取措施的承担连带责任",
+      "与网络安全法、个人信息保护法形成数字经济治理法律体系",
+    ],
+    keywords: ["电子商务", "平台责任", "个人信息", "电子支付", "数据保存"]
+  },
+  {
+    id: 23,
+    title: "中华人民共和国电子签名法",
+    level: "法律",
+    categories: ["数据安全"],
+    pubDate: "2004-08-28",
+    implDate: "2005-04-01",
+    agency: "全国人民代表大会常务委员会",
+    docNo: "主席令第18号（2019年修正）",
+    status: "现行有效",
+    url: "https://www.gov.cn/guoqing/2019-11/26/content_5475977.htm",
+    summary: "确立电子签名法律效力的专门法律。明确了可靠的电子签名与手写签名或盖章具有同等法律效力，规定了电子认证服务设立条件及服务提供者的安全义务。",
+    highlights: [
+      "可靠的电子签名与手写签名或盖章具有同等法律效力",
+      "电子签名需要第三方认证的由依法设立的电子认证服务提供者提供",
+      "电子认证服务提供者应妥善保存与认证相关的信息不少于五年",
+      "电子认证服务提供者需满足人员、资金、技术、设备等法定条件",
+      "涉及停止营业等重大事项应向主管部门报告并通知相关方",
+      "2019年修正后进一步与数字经济实践接轨",
+    ],
+    keywords: ["电子签名", "电子认证", "电子合同", "数字签名", "认证服务"]
+  },
+  {
+    id: 24,
+    title: "中华人民共和国民法典（人格权编及侵权责任编）",
+    level: "法律",
+    categories: ["数据安全"],
+    pubDate: "2020-05-28",
+    implDate: "2021-01-01",
+    agency: "全国人民代表大会",
+    docNo: "主席令第45号",
+    status: "现行有效",
+    url: "https://www.gov.cn/xinwen/2020-06/01/content_5516649.htm",
+    summary: "民法典第四编人格权编专设隐私权和个人信息保护章节，从民事基本法层面确认了个人信息受法律保护的权利。明确了私人生活安宁、私密空间私密活动私密信息受法律保护，规定了信息处理者处理个人信息的基本规则和免责情形。",
+    highlights: [
+      "自然人个人信息受法律保护，任何组织或个人不得非法收集、使用、加工、传输",
+      "处理个人信息应遵循合法、正当、必要原则，不得过度处理",
+      "明确隐私的定义：私人生活安宁及私密空间、私密活动、私密信息",
+      "信息处理者应采取技术措施和其他必要措施确保信息安全",
+      "国家机关及其工作人员对履职过程中知悉的个人信息应保密",
+      "为个人信息保护法提供了上位法的民事权利基础",
+    ],
+    keywords: ["民法典", "人格权", "隐私权", "个人信息", "民事保护"]
+  },
+  {
+    id: 25,
+    title: "中华人民共和国生物安全法",
+    level: "法律",
+    categories: ["数据安全"],
+    pubDate: "2020-10-17",
+    implDate: "2021-04-15",
+    agency: "全国人民代表大会常务委员会",
+    docNo: "主席令第56号",
+    status: "现行有效",
+    url: "https://www.gov.cn/xinwen/2020-10/18/content_5552108.htm",
+    summary: "生物安全领域的基础性法律。涉及人类遗传资源、生物数据安全等内容，规定重要生物资源数据的出境管理要求，与数据安全法等形成交叉保护体系。",
+    highlights: [
+      "国家对生物数据、人类遗传资源实施分类管理",
+      "外国组织个人在中国境内采集人类遗传资源需经批准",
+      "重要生物资源数据出境需遵守数据安全法和个人信息保护法",
+      "建立生物安全风险监测预警制度",
+      "规范生物技术研究开发应用活动中的安全伦理要求",
+      "对病原微生物实验室实施分级管理",
+    ],
+    keywords: ["生物安全", "人类遗传资源", "数据出境", "风险监测", "病原微生物"]
+  },
+  {
+    id: 26,
+    title: "中华人民共和国刑法修正案（十一）及网络安全相关条款",
+    level: "法律",
+    categories: ["数据安全", "漏洞安全"],
+    pubDate: "2020-12-26",
+    implDate: "2021-03-01",
+    agency: "全国人民代表大会常务委员会",
+    docNo: "主席令第66号",
+    status: "现行有效",
+    url: "https://www.gov.cn/xinwen/2020-12/27/content_5573667.htm",
+    summary: "刑法中与网络安全、数据安全相关的罪名体系，包括非法侵入计算机信息系统罪、破坏计算机信息系统罪、侵犯公民个人信息罪、拒不履行信息网络安全管理义务罪、帮助信息网络犯罪活动罪等。",
+    highlights: [
+      "非法侵入计算机信息系统罪：违反规定侵入国家事务、国防建设等系统",
+      "破坏计算机信息系统罪：对系统功能进行删除、修改、增加、干扰等",
+      "侵犯公民个人信息罪：向他人出售或提供公民个人信息最高可判七年",
+      "拒不履行信息网络安全管理义务罪：经责令改正而拒不改正的",
+      "帮助信息网络犯罪活动罪：明知他人利用网络犯罪仍提供技术支持",
+      "非法利用信息网络罪：设立用于实施诈骗等违法活动的网站群组",
+    ],
+    keywords: ["刑法", "网络犯罪", "个人信息", "计算机信息系统", "定罪量刑"]
+  },
+  {
+    id: 27,
+    title: "中华人民共和国计算机信息系统安全保护条例",
+    level: "行政法规",
+    categories: ["关键信息基础设施", "漏洞安全"],
+    pubDate: "1994-02-18",
+    implDate: "1994-02-18",
+    agency: "国务院",
+    docNo: "国务院令第147号（2011年修订）",
+    status: "现行有效",
+    url: "https://www.gov.cn/gongbao/content/2011/content_1860849.htm",
+    summary: "中国最早的网络安全专项行政法规。确立了对计算机信息系统实行安全等级保护的基本制度，是等保制度的最早法规渊源。规定了计算机机房安全、联网备案、案件报告等基本制度。",
+    highlights: [
+      "中国第一部网络安全专项行政法规，确立安全等级保护制度雏形",
+      "计算机信息系统实行安全等级保护，安全等级标准由公安部制定",
+      "计算机机房应符合国家标准，重要区域应制定出入管理制度",
+      "安全保护应保障计算机及相关设备、设施和网络的安全",
+      "计算机信息系统发生案件应在24小时内向公安机关报告",
+      "为后续等保2.0制度体系的建立提供了法规基础",
+    ],
+    keywords: ["计算机安全", "安全等级保护", "等保", "机房安全", "案件报告"]
+  },
+  {
+    id: 28,
+    title: "计算机信息网络国际联网安全保护管理办法",
+    level: "行政法规",
+    categories: ["关键信息基础设施", "漏洞安全"],
+    pubDate: "1997-12-16",
+    implDate: "1997-12-30",
+    agency: "国务院",
+    docNo: "国务院令第195号（2011年修订）",
+    status: "现行有效",
+    url: "https://www.gov.cn/gongbao/content/2011/content_1860843.htm",
+    summary: "规范计算机信息网络国际联网安全保护管理的行政法规。规定了互联单位的安全管理义务，要求互联网单位建立安全管理制度、落实安全保护技术措施，对网络黑客攻击和有害信息传播实施监管。",
+    highlights: [
+      "任何单位个人不得利用国际联网危害国家安全或泄露国家秘密",
+      "不得利用国际联网制作、传播煽动颠覆国家政权等违法信息",
+      "互联单位和用户应接受公安机关的安全监督检查",
+      "互联网单位应建立安全管理制度并落实安全保护技术措施",
+      "提供互联网接入服务的单位应记录用户信息并保存60天",
+      "违反规定可处以警告、罚款、暂停联网、关闭网站等处罚",
+    ],
+    keywords: ["国际联网", "安全保护", "内容管理", "安全制度", "监督管理"]
+  },
+  {
+    id: 29,
+    title: "互联网信息服务管理办法",
+    level: "行政法规",
+    categories: ["算法安全"],
+    pubDate: "2000-09-25",
+    implDate: "2000-09-25",
+    agency: "国务院",
+    docNo: "国务院令第292号（2011年修订）",
+    status: "现行有效",
+    url: "https://www.gov.cn/gongbao/content/2011/content_1860841.htm",
+    summary: "规范互联网信息服务的核心行政法规。将互联网信息服务分为经营性和非经营性两类并实行许可或备案制度，规定了互联网信息服务提供者不得传播的九类违法信息，是内容治理的重要依据。",
+    highlights: [
+      "互联网信息服务分为经营性和非经营性，分别实行许可与备案制度",
+      "从事新闻、出版、教育、医疗等特殊信息服务需经有关主管部门审核",
+      "明确禁止传播的九类信息，包括反对宪法基本原则等",
+      "互联网信息服务提供者应记录信息内容、发布时间和IP地址",
+      "记录备份应保存60天，在依法查询时应予以提供",
+      "未取得许可或未履行备案手续的不得从事互联网信息服务",
+    ],
+    keywords: ["互联网信息服务", "许可", "备案", "内容管理", "信息记录"]
+  },
+  {
+    id: 30,
+    title: "信息网络传播权保护条例",
+    level: "行政法规",
+    categories: ["数据安全"],
+    pubDate: "2006-05-18",
+    implDate: "2006-07-01",
+    agency: "国务院",
+    docNo: "国务院令第468号（2013年修订）",
+    status: "现行有效",
+    url: "https://www.gov.cn/zhengce/2020-12/26/content_5574290.htm",
+    summary: "保护著作权人的信息网络传播权的专门行政法规。规定了网络服务提供者的通知-删除义务、技术保护措施等制度，是数字版权管理与网络内容合规的重要法律依据。",
+    highlights: [
+      "权利人享有以有线或无线方式向公众提供作品的权利",
+      "网络服务提供者接到权利人通知后应采取删除、断开链接等措施",
+      "为课堂教学或科研可提供少量已发表作品但不得用于商业目的",
+      "故意避开或破坏技术保护措施的应承担法律责任",
+      "多次被认定侵权且情节严重的可处没收违法所得",
+      "与电子商务法、网络安全法形成网络知识产权保护体系",
+    ],
+    keywords: ["信息网络传播权", "著作权", "避风港", "通知删除", "数字版权"]
+  },
+  {
+    id: 31,
+    title: "商用密码管理条例",
+    level: "行政法规",
+    categories: ["关键信息基础设施"],
+    pubDate: "1999-10-07",
+    implDate: "2023-07-01（2023年修订版实施）",
+    agency: "国务院",
+    docNo: "国务院令第273号（2023年修订）",
+    status: "现行有效",
+    url: "https://www.gov.cn/zhengce/content/202305/content_6878548.htm",
+    summary: "2023年修订后的商用密码管理条例，落实密码法制度要求。细化了商用密码科研、生产、销售、服务、进出口的管理制度，明确关键信息基础设施使用商用密码的要求。",
+    highlights: [
+      "商用密码分为密码模块和密码服务两大类管理",
+      "关键信息基础设施运营者应使用商用密码保护网络安全",
+      "CII运营者应自行或委托开展商用密码应用安全性评估（密评）",
+      "商用密码检测认证实行自愿与强制相结合的制度",
+      "商用密码进口许可和出口管制由国家密码管理部门管理",
+      "电子政务电子认证服务应经国家密码管理部门许可",
+    ],
+    keywords: ["商用密码", "密码管理条例", "密评", "密码检测认证", "电子认证"]
+  },
+  {
+    id: 32,
+    title: "电信和互联网用户个人信息保护规定",
+    level: "部门规章",
+    categories: ["数据安全"],
+    pubDate: "2013-07-16",
+    implDate: "2013-09-01",
+    agency: "工业和信息化部",
+    docNo: "工业和信息化部令第24号",
+    status: "现行有效",
+    url: "https://www.gov.cn/gongbao/content/2013/content_2496384.htm",
+    summary: "早于个人信息保护法出台的行业个人信息保护专项规章。规定了电信业务经营者和互联网信息服务提供者收集使用用户个人信息的基本规则和安全保护措施。",
+    highlights: [
+      "未经用户同意不得收集、使用用户个人信息",
+      "应明确告知用户收集使用信息的目的、方式和范围",
+      "不得将用户个人信息用于提供服务之外的目的",
+      "应建立用户信息保护制度和投诉处理机制",
+      "委托他人处理个人信息的应签订协议明确安全责任",
+      "违反规定的经营者可被处以警告或罚款",
+    ],
+    keywords: ["电信", "互联网", "用户信息", "个人信息保护", "工信部"]
+  },
+  {
+    id: 33,
+    title: "儿童个人信息网络保护规定",
+    level: "部门规章",
+    categories: ["数据安全"],
+    pubDate: "2019-08-22",
+    implDate: "2019-10-01",
+    agency: "国家互联网信息办公室",
+    docNo: "国家互联网信息办公室令第4号",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2019-08/23/c_1124913903.htm",
+    summary: "中国首部专门保护儿童个人信息网络安全的部门规章。要求收集使用14周岁以下儿童个人信息须征得其监护人同意，网络运营者应制定专门的儿童个人信息保护规则和用户协议。",
+    highlights: [
+      "适用范围为收集使用不满14周岁未成年人个人信息的网络运营者",
+      "收集儿童个人信息须征得其监护人明示同意",
+      "应设置专门的儿童个人信息保护规则和用户协议",
+      "网络运营者应指定专人负责儿童个人信息保护",
+      "儿童或其监护人有权要求网络运营者删除其个人信息",
+      "内部访问儿童个人信息应遵循最小授权原则",
+    ],
+    keywords: ["儿童", "未成年人", "个人信息", "监护人同意", "儿童隐私"]
+  },
+  {
+    id: 34,
+    title: "网络信息内容生态治理规定",
+    level: "部门规章",
+    categories: ["算法安全"],
+    pubDate: "2019-12-15",
+    implDate: "2020-03-01",
+    agency: "国家互联网信息办公室",
+    docNo: "国家互联网信息办公室令第5号",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2019-12/20/c_1578375159509309.htm",
+    summary: "系统规定网络信息内容治理的基本框架。将网络信息内容分为鼓励内容、违法信息和不良信息三类，明确网络信息内容生产者、服务平台、服务使用者和行业组织的四方责任。",
+    highlights: [
+      "网络信息内容分为三类：鼓励内容、违法信息、不良信息",
+      "对违法信息应立即停止传输、消除、防止扩散、保存记录并报告",
+      "对不良信息应予以防范和抵制，建立生态治理机制",
+      "鼓励制作传播弘扬社会主义核心价值观的优质内容",
+      "建立用户账号信用管理制度，根据信用提供相应服务",
+      "网络信息服务平台应建立举报和辟谣机制",
+    ],
+    keywords: ["网络生态", "内容治理", "违法信息", "不良信息", "辟谣"]
+  },
+  {
+    id: 35,
+    title: "App违法违规收集使用个人信息行为认定方法",
+    level: "部门规章",
+    categories: ["数据安全"],
+    pubDate: "2019-11-28",
+    implDate: "2019-11-28",
+    agency: "国家互联网信息办公室等四部门",
+    docNo: "",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2019-12/30/c_1578987267516554.htm",
+    summary: "为落实App违法违规收集使用个人信息专项治理工作而制定的认定标准文件。明确了六大类App违法违规收集使用个人信息行为的具体认定方法，是执法和自查合规的重要依据。",
+    highlights: [
+      "六大违法类型：未公开规则、未明示目的、未经同意、违反必要原则等",
+      "未逐一列出嵌入的第三方SDK收集使用信息的行为构成违规",
+      "用户明确表示不同意后仍收集或频繁征求同意的属于违规",
+      "以默认选择同意、捆绑授权等方式获取同意的属于违规",
+      "因用户不同意提供非必要信息而拒绝提供业务功能的属于违规",
+      "未提供更正、删除个人信息及注销账号功能的属于违规",
+    ],
+    keywords: ["App", "违法违规", "个人信息收集", "认定方法", "SDK", "合规"]
+  },
+  {
+    id: 36,
+    title: "常见类型移动互联网应用程序必要个人信息范围规定",
+    level: "部门规章",
+    categories: ["数据安全"],
+    pubDate: "2021-03-22",
+    implDate: "2021-05-01",
+    agency: "国家互联网信息办公室等四部门",
+    docNo: "",
+    status: "现行有效",
+    url: "https://www.cac.gov.cn/2021-03/22/c_1617990617054684.htm",
+    summary: "首次以清单形式明确39类常用App的基本功能及必要个人信息范围。规定App不得因用户不同意提供非必要个人信息而拒绝服务，为最小必要原则提供具体操作指南。",
+    highlights: [
+      "明确了地图导航、网络约车等39类App的基本功能和必要个人信息",
+      "必要个人信息是指保障App基本功能正常运行所必需的最少信息",
+      "App不得因用户拒绝提供非必要个人信息而拒绝基本功能服务",
+      "细分了不同类型App可以收集的必要个人信息范围",
+      "为监管部门认定超范围收集提供清晰执法依据",
+      "与App违法违规认定方法形成配套监管体系",
+    ],
+    keywords: ["App", "必要个人信息", "最小必要", "合规清单", "分类管理"]
+  },
+  {
+    id: 37,
+    title: "工业和信息化领域数据安全管理办法（试行）",
+    level: "部门规章",
+    categories: ["数据安全"],
+    pubDate: "2022-12-08",
+    implDate: "2023-01-01",
+    agency: "工业和信息化部",
+    docNo: "工信部网安〔2022〕166号",
+    status: "现行有效",
+    url: "https://www.miit.gov.cn/jgsj/waj/wjfb/art/2022/art_9c2f9de3ea584da695afb7a33bb8b15d.html",
+    summary: "工业和信息化领域数据安全管理的专项部门规章。规定了工业数据、电信数据和无线电数据的分类分级管理、重要数据目录制度、安全风险评估、监测预警与应急处置等制度。",
+    highlights: [
+      "明确工信领域数据包含工业数据、电信数据、无线电数据",
+      "将数据分为一般数据、重要数据和核心数据三级管理",
+      "重要数据目录制定备案制度，需报行业主管部门",
+      "数据处理者应每年开展数据安全风险评估并报送报告",
+      "重要数据处理者需明确数据安全负责人",
+      "数据安全事件分四级响应：特别重大、重大、较大、一般",
+    ],
+    keywords: ["工信领域", "数据安全", "分类分级", "重要数据", "工业数据"]
+  },
+  {
+    id: 38,
+    title: "国家网络安全事件报告管理办法",
+    level: "部门规章",
+    categories: ["漏洞安全", "关键信息基础设施"],
+    pubDate: "2025-01-10",
+    implDate: "2025-01-10",
+    agency: "国家互联网信息办公室",
+    docNo: "",
+    status: "现行有效",
+    url: "",
+    summary: "规范网络安全事件报告的部门规章。规定了网络安全事件的分级标准（特别重大、重大、较大、一般），明确网络运营者发生事件后的报告时限、内容和程序，强化应急响应管理。",
+    highlights: [
+      "网络安全事件分特别重大、重大、较大、一般四级",
+      "特别重大和重大网络安全事件应在1小时内报告",
+      "较大网络安全事件应在2小时内报告",
+      "报告内容含事件时间地点、影响范围、已采取措施、初步原因",
+      "网络运营者应制定网络安全事件应急预案并定期演练",
+      "CII运营者发生网络安全事件应同时向保护工作部门报告",
+    ],
+    keywords: ["安全事件", "应急响应", "报告制度", "事件分级", "CII"]
+  },
+  {
+    id: 39,
+    title: "数据安全管理办法（征求意见稿）",
+    level: "部门规章",
+    categories: ["数据安全"],
+    pubDate: "2019-05-28（征求意见稿）",
+    implDate: "待定",
+    agency: "国家互联网信息办公室",
+    docNo: "",
+    status: "征求意见中",
+    url: "",
+    summary: "早于数据安全法出台的数据安全管理草案。涵盖重要数据出境安全评估、网络运营者数据安全责任、收集使用个人信息的规则等，许多理念后来融入到数据安全法和网络数据安全管理条例中。",
+    highlights: [
+      "重要数据出境应报行业主管部门同意后由网信部门组织安全评估",
+      "网络运营者收集个人信息应遵循最小化原则不得捆绑授权",
+      "网络运营者应参照国家数据安全标准健全数据安全管理制度",
+      "网络运营者应在个人信息安全事件发生后及时告知受影响用户",
+      "提出数据安全责任人制度和数据安全评估的具体要求",
+      "许多规定被后续立法吸收，是数据安全立法的先导性文件",
+    ],
+    keywords: ["数据安全", "征求意见稿", "重要数据", "安全评估", "立法先导"]
+  },
+  {
+    id: 40,
+    title: "两高关于办理危害计算机信息系统安全刑事案件应用法律若干问题的解释",
+    level: "司法解释",
+    categories: ["漏洞安全"],
+    pubDate: "2011-08-01",
+    implDate: "2011-09-01",
+    agency: "最高人民法院、最高人民检察院",
+    docNo: "法释[2011]19号",
+    status: "现行有效",
+    url: "https://www.spp.gov.cn/spp/fl/201108/t20110831_59557.shtml",
+    summary: "明确办理危害计算机信息系统安全刑事案件的定罪量刑标准。规定了非法获取计算机信息系统数据、非法控制计算机信息系统罪的数额标准和情节标准。",
+    highlights: [
+      "明确非法侵入计算机信息系统罪的认定标准",
+      "非法获取支付结算等身份认证信息10组以上的即构成犯罪",
+      "非法控制计算机信息系统20台以上即构成情节严重",
+      "违法所得5000元以上或造成经济损失1万元以上的构成犯罪",
+      "专门用于侵入非法控制计算机信息系统的程序工具的具体范围",
+      "单位犯罪的定罪量刑标准和对直接责任人员的处罚",
+    ],
+    keywords: ["计算机信息系统", "刑事案件", "司法解释", "非法控制", "黑客"]
+  },
+  {
+    id: 41,
+    title: "两高关于办理非法利用信息网络、帮助信息网络犯罪活动等刑事案件适用法律若干问题的解释",
+    level: "司法解释",
+    categories: ["漏洞安全"],
+    pubDate: "2019-10-21",
+    implDate: "2019-11-01",
+    agency: "最高人民法院、最高人民检察院",
+    docNo: "法释[2019]15号",
+    status: "现行有效",
+    url: "https://www.spp.gov.cn/spp/fl/201910/t20191025_436431.shtml",
+    summary: "明确利用信息网络实施犯罪的定罪标准和帮助信息网络犯罪活动罪的认定标准。规定了拒不履行信息网络安全管理义务的认定情形，是打击网络黑灰产的重要司法解释。",
+    highlights: [
+      "明确拒不履行信息网络安全管理义务罪中责令改正措施的认定",
+      "致使违法信息大量传播或用户信息泄露造成严重后果的具体标准",
+      "设立用于实施违法犯罪的网站通讯群组数量标准",
+      "发布违法犯罪信息数量标准：如诈骗信息500条以上",
+      "帮助信息网络犯罪活动罪中明知的认定和推定标准",
+      "为三个以上对象提供帮助的认定从重处罚情节",
+    ],
+    keywords: ["网络犯罪", "帮助信息网络犯罪", "司法解释", "黑灰产", "帮信罪"]
+  },
+  {
+    id: 42,
+    title: "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+    level: "司法解释",
+    categories: ["数据安全", "人工智能"],
+    pubDate: "2021-07-27",
+    implDate: "2021-08-01",
+    agency: "最高人民法院",
+    docNo: "法释[2021]15号",
+    status: "现行有效",
+    url: "https://www.court.gov.cn/zixun-xiangqing-315681.html",
+    summary: "中国首个专门规范人脸识别技术应用的司法解释。规定了商场、宾馆等经营场所使用人脸识别的规则，明确了违法行为的认定标准、举证责任分配和损害赔偿。",
+    highlights: [
+      "强迫或强制同意处理人脸信息的不能认定为有效同意",
+      "宾馆、商场等经营场所不得以办理业务为由强制接受人脸识别",
+      "违法使用人脸信息的被侵权人可要求停止侵害并赔偿",
+      "信息处理者主张征得同意的由其承担举证责任",
+      "小区物业管理不得将人脸识别作为唯一验证方式",
+      "未成年人的人脸信息处理需征得监护人单独同意",
+    ],
+    keywords: ["人脸识别", "生物识别", "个人信息", "民事案件", "举证责任"]
+  },
+  {
+    id: 43,
+    title: "金融数据安全 数据安全分级指南 (JR/T 0197-2020)",
+    level: "国家标准",
+    categories: ["数据安全"],
+    pubDate: "2020-09-23",
+    implDate: "2020-09-23",
+    agency: "中国人民银行",
+    docNo: "JR/T 0197-2020",
+    status: "现行有效",
+    url: "",
+    summary: "金融行业数据安全分级的基础性行业标准。规定了金融业数据安全分级的目标、原则和范围，以及数据安全定级的要素、规则和定级过程，为金融数据安全管理提供统一框架。",
+    highlights: [
+      "将金融数据安全级别分为五级，与等保级别对应",
+      "定级要素：影响对象、影响范围、影响程度、安全属性",
+      "金融数据分为客户类、业务类、经营管理类、监管类",
+      "五级数据为国家安全数据，四级为重要敏感个人数据",
+      "数据安全级别应有动态调整机制",
+      "为金融行业数据安全法落地提供行业标准支撑",
+    ],
+    keywords: ["金融数据", "数据分级", "JR/T 0197", "行业标准", "中国人民银行"]
+  },
+  {
+    id: 44,
+    title: "数据安全技术 数据分类分级规则 (GB/T 43697-2024)",
+    level: "国家标准",
+    categories: ["数据安全"],
+    pubDate: "2024-03-15",
+    implDate: "2024-10-01",
+    agency: "国家市场监督管理总局、国家标准化管理委员会",
+    docNo: "GB/T 43697-2024",
+    status: "现行有效",
+    url: "https://openstd.samr.gov.cn/bzgk/gb/std?gbno=GB/T%2043697",
+    summary: "数据分类分级的国家通用标准。规定了数据分类分级的原则、框架、方法和流程，给出了分级要素识别方法和影响程度参考示例，是各行业制定分类分级规则的重要技术基础。",
+    highlights: [
+      "八项基本原则：合法性、科学性、实用性等",
+      "分类维度：基于描述对象和基于数据主体两大类",
+      "数据分为核心数据、重要数据、一般数据三级",
+      "分级八要素：领域、群体、区域、精度、规模、深度、覆盖度、重要性",
+      "给出完整的数据分类分级流程（行业流程+处理者流程）",
+      "作为各类行业数据分类分级标准的上位通用标准",
+    ],
+    keywords: ["数据分类分级", "GB/T 43697", "核心数据", "重要数据", "分级要素"]
+  },
+  {
+    id: 45,
+    title: "个人信息安全影响评估指南 (GB/T 39335-2020)",
+    level: "国家标准",
+    categories: ["数据安全"],
+    pubDate: "2020-11-19",
+    implDate: "2021-06-01",
+    agency: "国家市场监督管理总局、国家标准化管理委员会",
+    docNo: "GB/T 39335-2020",
+    status: "现行有效",
+    url: "https://openstd.samr.gov.cn/bzgk/gb/std?gbno=GB/T%2039335",
+    summary: "个人信息安全影响评估的国家标准。规定了评估的基本原理、实施流程、评估方法和报告编制要求，为高风险个人信息处理活动提供标准化评估指引。",
+    highlights: [
+      "评估原理：分析个人信息处理活动对个人权益的潜在影响和安全风险",
+      "触发条件：委托处理、共享转让、自动化决策、跨境传输等高风险场景",
+      "评估维度：个人权益影响和安全事件可能性两个维度综合",
+      "评估流程：确定对象-分析处理-分析影响-分析风险-形成报告",
+      "风险等级：低、中、高、严重四级",
+      "评估报告至少保存三年，作为合规审查和监管依据",
+    ],
+    keywords: ["个人信息", "安全影响评估", "DPIA", "GB/T 39335", "风险评估"]
+  }
+
+];
+
+let activeLevel = 'all';
+let activeCategory = 'all';
+let selectedLaws = [];
+
+function renderLaws(filteredLaws) {
+  const container = document.getElementById('lawList');
+  document.getElementById('filteredCount').textContent = filteredLaws.length;
+  document.getElementById('totalCount').textContent = laws.length;
+
+  if (filteredLaws.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        <div class="empty-state-icon">&#128218;</div>
+        <div class="empty-state-text">没有找到匹配的法规</div>
+        <div class="empty-state-hint">试试调整筛选条件或搜索关键词</div>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = filteredLaws.map(law => {
+    const isDraft = law.status.includes('征求意见');
+    const isSelected = selectedLaws.some(s => s.id === law.id);
+    return `
+      <div class="law-card ${isSelected ? 'selected' : ''}" id="card-${law.id}">
+        <div class="law-card-header">
+          <div class="law-card-title-area" onclick="openDetail(${law.id})">
+            <span class="law-card-title">${law.title}</span>
+          </div>
+          <span class="law-level-tag level-${law.level}" style="opacity:${isDraft?'0.6':'1'}">${law.level}${isDraft?' · 草案':''}</span>
+        </div>
+        <div onclick="openDetail(${law.id})">
+          <div class="law-card-meta">
+            <span>发布：${law.pubDate}</span>
+            <span>实施：${law.implDate}</span>
+          </div>
+          <div class="law-card-summary">${law.summary}</div>
+        </div>
+        <div class="law-card-bottom">
+          <div class="law-card-tags">
+            ${law.categories.map(c => `<span class="tag">${c}</span>`).join('')}
+          </div>
+          <label class="compare-checkbox" onclick="event.stopPropagation()">
+            <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleCompare(${law.id}, this)">对比
+          </label>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleCompare(lawId, checkbox) {
+  if (checkbox.checked) {
+    if (selectedLaws.length >= 2) {
+      checkbox.checked = false;
+      return;
+    }
+    const law = laws.find(l => l.id === lawId);
+    if (law) selectedLaws.push(law);
+  } else {
+    selectedLaws = selectedLaws.filter(s => s.id !== lawId);
+  }
+  updateCompareBar();
+  updateDisplay();
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compareBar');
+  const item1 = document.getElementById('compareItem1');
+  const item2 = document.getElementById('compareItem2');
+  const btn = document.getElementById('compareBtn');
+
+  if (selectedLaws.length >= 1) {
+    bar.style.display = 'flex';
+    item1.textContent = selectedLaws[0].title;
+  } else {
+    bar.style.display = 'none';
+    item1.textContent = '选择第一部法规';
+  }
+
+  if (selectedLaws.length >= 2) {
+    item2.textContent = selectedLaws[1].title;
+    btn.disabled = false;
+  } else {
+    item2.textContent = '选择第二部法规';
+    btn.disabled = true;
+  }
+}
+
+function openCompare() {
+  if (selectedLaws.length < 2) return;
+  const [a, b] = selectedLaws;
+
+  document.getElementById('compareModalContent').innerHTML = `
+    <div class="compare-header-section">
+      <h2>法规对比</h2>
+      <button class="modal-close" onclick="closeCompare()">&#10005;</button>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-col">
+        <div class="compare-col-header">
+          <span class="law-level-tag level-${a.level}">${a.level}</span>
+          <h3>${a.title}</h3>
+        </div>
+        ${renderCompareRows(a)}
+      </div>
+      <div class="compare-col">
+        <div class="compare-col-header">
+          <span class="law-level-tag level-${b.level}">${b.level}</span>
+          <h3>${b.title}</h3>
+        </div>
+        ${renderCompareRows(b)}
+      </div>
+    </div>`;
+
+  document.getElementById('compareModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function renderCompareRows(law) {
+  return `
+    <div class="compare-row">
+      <div class="compare-label">发文机关</div>
+      <div class="compare-value">${law.agency}</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">文号</div>
+      <div class="compare-value">${law.docNo || '-'}</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">发布日期</div>
+      <div class="compare-value">${law.pubDate}</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">实施日期</div>
+      <div class="compare-value">${law.implDate}${law.implDate === '待定' ? '（以正式发布为准）' : ''}</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">状态</div>
+      <div class="compare-value">${law.status}</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">安全领域</div>
+      <div class="compare-value">${law.categories.join('、')}</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">法规概述</div>
+      <div class="compare-value">${law.summary}</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">核心要点 (${law.highlights.length}条)</div>
+      <div class="compare-value"><ul>${law.highlights.map(h => `<li>${h}</li>`).join('')}</ul></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">关键词</div>
+      <div class="compare-value">${law.keywords.join('、')}</div>
+    </div>
+    ${law.url ? `
+    <div class="compare-row">
+      <div class="compare-label">原文链接</div>
+      <div class="compare-value">
+        <a href="${law.url}" target="_blank" class="link-btn" style="font-size:12px;">查看官方原文 &#8599;</a>
+      </div>
+    </div>` : ''}`;
+}
+
+function closeCompare() {
+  document.getElementById('compareModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function clearCompare() {
+  selectedLaws = [];
+  updateCompareBar();
+  updateDisplay();
+}
+
+document.getElementById('compareBtn').addEventListener('click', openCompare);
+document.getElementById('compareClear').addEventListener('click', clearCompare);
+
+document.getElementById('compareModal').addEventListener('click', function(e) {
+  if (e.target === this) closeCompare();
+});
+
+function getFilteredLaws() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  return laws.filter(law => {
+    if (activeLevel !== 'all' && law.level !== activeLevel) return false;
+    if (activeCategory !== 'all' && !law.categories.includes(activeCategory)) return false;
+    if (query) {
+      const searchTarget = [
+        law.title, law.summary, law.agency,
+        ...law.highlights, ...law.keywords, ...law.categories
+      ].join(' ').toLowerCase();
+      if (!searchTarget.includes(query)) return false;
+    }
+    return true;
+  });
+}
+
+function updateDisplay() {
+  const filtered = getFilteredLaws();
+  renderLaws(filtered);
+  updateResultTitle();
+}
+
+function updateResultTitle() {
+  const parts = [];
+  if (activeLevel !== 'all') parts.push(activeLevel);
+  if (activeCategory !== 'all') parts.push(activeCategory);
+  document.getElementById('resultTitle').textContent =
+    parts.length > 0 ? parts.join(' · ') : '全部法规';
+}
+
+function highlightText(text, query) {
+  if (!query) return text;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(${escaped})`, 'gi');
+  return text.replace(regex, '<mark>$1</mark>');
+}
+
+function openDetail(lawId) {
+  const law = laws.find(l => l.id === lawId);
+  if (!law) return;
+  const query = document.getElementById('searchInput').value.trim();
+  const isDraft = law.status.includes('征求意见');
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-header">
+      <div>
+        <h2>${highlightText(law.title, query)}</h2>
+        <div style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">
+          ${law.docNo ? law.docNo + ' · ' : ''}${law.status}
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeDetail()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-meta">
+        <span class="law-level-tag level-${law.level}" style="opacity:${isDraft?'0.6':'1'}">${law.level}</span>
+        <span style="font-size:13px;color:var(--text-muted)">发布机关：${law.agency}</span>
+      </div>
+      <div class="modal-tags">
+        ${law.categories.map(c => `<span class="tag">${c}</span>`).join('')}
+      </div>
+
+      <div class="modal-section">
+        <h3>发布日期</h3>
+        <p>${law.pubDate}</p>
+      </div>
+      <div class="modal-section">
+        <h3>实施日期</h3>
+        <p>${law.implDate}${law.implDate === '待定' ? '（以正式发布为准）' : ''}</p>
+      </div>
+      <div class="modal-section">
+        <h3>法规概述</h3>
+        <p>${highlightText(law.summary, query)}</p>
+      </div>
+      <div class="modal-section">
+        <h3>核心要点</h3>
+        <ul style="padding-left:20px;color:var(--text-secondary);line-height:2;">
+          ${law.highlights.map(h => `<li>${highlightText(h, query)}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h3>关键词</h3>
+        <div class="modal-tags">
+          ${law.keywords.map(k => `<span class="tag">${k}</span>`).join('')}
+        </div>
+      </div>
+      ${law.url ? `
+      <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);">
+        <a href="${law.url}" target="_blank" class="link-btn">查看官方原文 &#8599;</a>
+      </div>` : ''}
+    </div>`;
+
+  document.getElementById('modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail() {
+  document.getElementById('modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeDetail();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (document.getElementById('compareModal').style.display === 'flex') {
+      closeCompare();
+    } else {
+      closeDetail();
+    }
+  }
+});
+
+document.getElementById('levelFilters').addEventListener('click', function(e) {
+  if (!e.target.classList.contains('chip')) return;
+  activeLevel = e.target.dataset.level;
+  this.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  e.target.classList.add('active');
+  updateDisplay();
+});
+
+document.getElementById('categoryFilters').addEventListener('click', function(e) {
+  if (!e.target.classList.contains('category-chip')) return;
+  activeCategory = e.target.dataset.cat;
+  this.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+  e.target.classList.add('active');
+  updateDisplay();
+});
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  updateDisplay();
+});
+
+document.getElementById('resetBtn').addEventListener('click', function() {
+  activeLevel = 'all';
+  activeCategory = 'all';
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('#levelFilters .chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('#levelFilters .chip[data-level="all"]').classList.add('active');
+  document.querySelectorAll('#categoryFilters .category-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('#categoryFilters .category-chip[data-cat="all"]').classList.add('active');
+  clearCompare();
+  updateDisplay();
+});
+
+updateDisplay();
+</script>
+</body>
+</html>
